@@ -1,0 +1,29 @@
+# Declarative pipeline versions. `python -m src.cli build vN` snapshots each into versions/vN/.
+v1:
+  description: "Baseline: dense-only retrieval, no re-rank, no conflict detection"
+  retriever: dense
+  embed_model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  chunking: structure
+  top_k: 5
+  tiers: [dense, bm25]               # fallback chain (primary first)
+  conflict_detection: false
+  idk_threshold: {dense: 0.62, bm25: 3.0}
+  context: {budget_words: 600, top1_share: 0.4}
+v2:
+  description: "Hybrid BM25+dense (RRF) + cross-encoder re-rank + metadata boost + conflict detection"
+  retriever: hybrid_rerank
+  embed_model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  chunking: structure
+  top_k: 5
+  candidates: 20
+  rrf_k: 60
+  product_boost: 0.005
+  superseded_penalty: 0.01
+  rerank_superseded_penalty: 3.0   # logits subtracted from superseded docs after cross-encoder (found via golden G039)
+  tiers: [hybrid_rerank, hybrid, bm25]
+  conflict_detection: true
+  idk_threshold: {hybrid_rerank: 0.5, hybrid: 0.62, bm25: 3.0}
+  context: {budget_words: 600, top1_share: 0.4}

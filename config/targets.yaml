@@ -1,0 +1,17 @@
+# KPI targets (README states these; eval/run_eval.py checks them; `cli promote` gates on them)
+targets:
+  recall_at_5:        {op: ">=", value: 0.85}
+  precision_at_5:     {op: ">=", value: 0.60}
+  citation_accuracy:  {op: ">=", value: 0.95}
+  groundedness:       {op: ">=", value: 0.90}
+  hallucination_rate: {op: "<=", value: 0.05}
+  correct_idk_rate:   {op: ">=", value: 0.90}
+  false_idk_rate:     {op: "<=", value: 0.10}
+  p95_latency_ms:     {op: "<=", value: 5000}
+  override_rate:      {op: "<=", value: 0.20}
+regression_tolerance: 0.02     # promote refuses if recall@5 drops more than this vs the active version
+guard:                         # live auto-rollback budget (checked over the last N requests)
+  window: 20
+  fallback_rate_max: 0.30
+  error_rate_max: 0.10
+  p95_latency_ms_max: 8000

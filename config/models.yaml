@@ -1,0 +1,17 @@
+# Model router + provider config (OpenRouter slugs; re-verify with GET /api/v1/models if a call returns 404).
+# provider_mode: auto -> OpenRouter if OPENROUTER_API_KEY is set, else deterministic MOCK models
+# (mock models let the whole framework run offline; see README "Mock LLM" caveat).
+provider_mode: auto
+generation:
+  temperature: 0.1
+  max_tokens: 800   # 500 truncated verbose answers (finish_reason=length) in eval
+  timeout_s: 20
+router:
+  low_margin: 0.25          # relative confidence margin above IDK threshold below which we use the strong model
+  session_budget_usd: 0.50  # per-session cost ceiling -> force cheap model once exceeded
+  high_risk_terms: [firmware, flash, recovery, bios, factory reset, data loss, wipe, credential, security, password, brick]
+  multi_cues: [" and ", " then ", "compare", "difference", "versus", " vs ", "why"]
+models:   # slugs verified against OpenRouter /api/v1/models on 2026-12-12 (price per 1M tokens)
+  cheap:  {slug: "anthropic/claude-haiku-5.5",  mock: "mock/cheap",  price_in: 0.10, price_out: 0.50}   # fast/cheap tier
+  strong: {slug: "anthropic/claude-sonnet-5.5", mock: "mock/strong", price_in: 2.00, price_out: 10.00}  # high-accuracy tier
+  backup: {slug: "openai/gpt-6-luna",           mock: "mock/backup", price_in: 0.10, price_out: 0.50}   # DIFFERENT PROVIDER: failover + LLM judge

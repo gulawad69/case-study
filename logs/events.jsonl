@@ -1,0 +1,21 @@
+{"ts": 1797051213.97952, "event": "version_built", "version": "v1", "chunks": 126}
+{"ts": 1797051220.3060517, "event": "version_built", "version": "v2", "chunks": 126}
+{"ts": 1797051453.311703, "event": "version_event", "kind": "promote", "frm": "v1", "to": "v1", "reason": "promoted (forced)"}
+{"ts": 1797051725.1337295, "event": "version_built", "version": "v2", "chunks": 126}
+{"ts": 1797053270.7178864, "event": "promote_refused", "version": "v2", "failed": ["citation_accuracy", "p95_latency_ms"], "regression": null}
+{"ts": 1797053355.0158942, "event": "promote_refused", "version": "v2", "failed": ["citation_accuracy"], "regression": null}
+{"ts": 1797053435.703623, "event": "promote_refused", "version": "v2", "failed": ["citation_accuracy", "p95_latency_ms"], "regression": null}
+{"ts": 1797053597.118197, "event": "version_event", "kind": "promote", "frm": "v1", "to": "v2", "reason": "promoted after eval gate"}
+{"ts": 1797053758.70938, "event": "version_event", "kind": "switch", "frm": "v2", "to": "v2", "reason": "demo setup"}
+{"ts": 1797053761.0857866, "event": "version_event", "kind": "rollback", "frm": "v2", "to": "v1", "reason": "demo: v2 misbehaving"}
+{"ts": 1797053762.7175732, "event": "version_event", "kind": "switch", "frm": "v1", "to": "v2", "reason": "demo: restore"}
+{"ts": 1797053848.7559125, "event": "version_event", "kind": "switch", "frm": "v2", "to": "v2", "reason": "demo setup"}
+{"ts": 1797053851.038686, "event": "version_event", "kind": "rollback", "frm": "v2", "to": "v1", "reason": "demo: v2 misbehaving"}
+{"ts": 1797053852.9839818, "event": "version_event", "kind": "switch", "frm": "v1", "to": "v2", "reason": "demo: restore"}
+{"ts": 1797053895.1885686, "event": "version_event", "kind": "switch", "frm": "v2", "to": "v1", "reason": "demo"}
+{"ts": 1797053895.1896567, "event": "version_event", "kind": "switch", "frm": "v1", "to": "v2", "reason": "demo: promoted"}
+{"ts": 1797053905.690499, "event": "guard_breach", "ok": false, "breaches": ["fallback_rate"], "version": "v2", "n": 6, "fallback_rate": 1.0, "error_rate": 0.0, "p95_ms": 1797.23}
+{"ts": 1797053905.691439, "event": "version_event", "kind": "rollback", "frm": "v2", "to": "v1", "reason": "auto-rollback: fallback_rate {'version': 'v2', 'n': 6, 'fallback_rate': 1.0, 'error_rate': 0.0, 'p95_ms': 1797.23}"}
+{"ts": 1797053905.6923118, "event": "version_event", "kind": "switch", "frm": "v1", "to": "v2", "reason": "demo: restore"}
+{"ts": 1797056535.368004, "event": "version_event", "kind": "rollback", "frm": "v2", "to": "v1", "reason": "UI manual rollback"}
+{"ts": 1797056535.5963254, "event": "version_event", "kind": "switch", "frm": "v1", "to": "v2", "reason": "UI switch"}

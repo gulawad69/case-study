@@ -1,0 +1,11 @@
+numpy
+sentence-transformers
+rank-bm25
+faiss-cpu
+httpx
+python-dotenv
+PyYAML
+pytest
+scikit-learn
+streamlit
+pandas
