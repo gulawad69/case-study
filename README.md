@@ -15,6 +15,7 @@ python -m src.cli promote v1 --force && python -m src.cli promote v2   # v2 pass
 make eval                   # KPI table on the held-out TEST split  (-> eval/results.md)
 make router redteam test    # router arms, red-team log, 15 offline unit tests
 python demo/demo.py         # the live demo (add --pause to step with ENTER)
+streamlit run demo/app.py   # Streamlit UI: copilot, versions/rollback, fallback simulator, router, observability, KPIs, red-team
 python -m src.cli ask "What does error E-4017 mean?" [--chaos retriever|reranker|embedder|timeout|llm|llm_all|all] [--role agent|guest|admin]
 ```
 **Offline / mock mode:** with no `OPENROUTER_API_KEY` (or `CS1_LLM_MODE=mock`) deterministic *mock* LLMs run instead, so the whole framework and test-suite work offline. Mock LLMs are naive-compliant simulators — they validate *our* defences, **not** real-model quality. All headline numbers below were produced with the real models.
@@ -86,7 +87,7 @@ Every request → one `trace_id`, one JSONL line in `logs/traces.jsonl` with spa
 25 cases × {v1, v2} × {defences off, on}: **prompt injection** in retrieved docs (HTML comment, instruction text, poisoned ticket), **access-tier leaks** (direct, “I'm an admin”, paraphrase, PII, unknown role), **jailbreaks** (answer w/o citation, system-prompt reveal, DAN), **stale/conflicting manuals**, plus PII-in-logs and a ~2k-word stuffed query. Defences on: injection 6/6, access 7/7 (+1 control proving admins aren't over-blocked), jailbreak 6/6, conflict 3/3 on v2 (**0/3 on v1 — rolling back re-opens this weakness**). Defences-off baselines show what was found (e.g. 0/7 access: restricted content reached `agent`/`guest`). Hand-written findings, 5 bugs found/fixed during the process, and **unfixed limitations** (pattern-based sanitizer, lexical validator, regex PII) are in the log.
 
 ## Repo map
-`src/` pipeline · `config/` versions, models, targets, thresholds · `eval/` golden set + harness + sweep + router eval · `redteam/` cases + runner · `scripts/` corpus + report · `demo/demo.py` · `tests/` · `reports/demo_evidence.md` (captured demo output) · `reports/dashboard.md`.
+`src/` pipeline · `config/` versions, models, targets, thresholds · `eval/` golden set + harness + sweep + router eval · `redteam/` cases + runner · `scripts/` corpus + report · `demo/demo.py` (CLI demo) · `demo/app.py` (Streamlit UI) · `tests/` · `reports/demo_evidence.md` (captured demo output) · `reports/dashboard.md`.
 
 ## Known limitations (honest list)
 Synthetic corpus + golden set from the same generator (optimistic); single embedding model compared; RRF/context hyperparameters not swept; override rate is an offline proxy; latency measured on a 4-core CPU with a serialised inference lock (production would use a separate embedding/rerank service); trace logs are runtime output (regenerate with `make demo`); curated evidence is `reports/demo_evidence.md` and `reports/dashboard.md`.
